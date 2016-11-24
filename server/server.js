@@ -19,16 +19,14 @@
 // UNINTERRUPTED OR ERROR FREE.
 //
 var express =require ('express') ;
-var request =require ('request') ;
 var bodyParser =require ('body-parser') ;
 var favicon =require ('serve-favicon') ;
-var lmvToken =require ('./lmv-token') ;
-var lmvProjects =require ('./lmv-projects') ;
-var lmvResults =require ('./lmv-results') ;
-var lmvFile =require ('./file') ;
 var ejs =require ('./ejs') ;
+var forgeToken =require ('./forge-token') ;
+var fileUpload =require ('./upload-flow') ;
+var projects =require ('./projects') ;
+var results =require ('./results') ;
 
-// http://garann.github.io/template-chooser/
 var app =express () ;
 //app.use (bodyParser.urlencoded ({ extended: true })) ; // Support encoded bodies
 app.use (bodyParser.json ()) ;
@@ -36,10 +34,9 @@ app.use (express.static (__dirname + '/../www')) ;
 app.use (favicon (__dirname + '/../www/favicon.ico')) ;
 app.set ('view engine', 'ejs') ;
 app.use ('/explore', ejs) ;
-app.use ('/api', lmvToken) ;
-app.use ('/api', lmvProjects) ;
-app.use ('/api', lmvResults) ;
-app.use ('/api', lmvFile) ;
+app.use ('/api', fileUpload) ;
+app.use ('/api', projects) ;
+app.use ('/api', results) ;
 
 app.set ('port', process.env.PORT || 80) ;
 
